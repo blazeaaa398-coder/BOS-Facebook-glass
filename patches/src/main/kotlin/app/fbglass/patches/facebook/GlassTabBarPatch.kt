@@ -23,7 +23,7 @@ val glassTabBarPatch = patch(
     description = "Replaces the bottom tab bar with the floating liquid glass bar of the Lucent and Iris apps " +
         "(refraction, colour-adapting edge light, spring capsule, magnifying drop on press). " +
         "Use it together with Hushfacebook, with its Rounded tab bar and Glass tab bar turned off.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_FACEBOOK)
 

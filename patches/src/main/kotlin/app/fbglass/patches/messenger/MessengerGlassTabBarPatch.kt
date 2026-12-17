@@ -20,7 +20,7 @@ val messengerGlassTabBarPatch = patch(
     description = "Replaces the bottom tab bar with the floating liquid glass bar of the Lucent and Iris apps " +
         "(refraction, colour-adapting edge light, spring capsule, magnifying drop on press). " +
         "Use it together with HushMessenger, with its Floating tab bar turned on.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
 

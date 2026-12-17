@@ -39,15 +39,27 @@ final class Stage {
             long installed = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
             SharedPreferences p = prefs(c);
             if (p.getLong("stageInstall", 0L) != installed) {
-                p.edit().putLong("stageInstall", installed).putInt("stage2", FULL).commit();
+                p.edit().putLong("stageInstall", installed).putInt("stage2", FULL)
+                    .putBoolean("stageSurvived", true).commit();
+            } else if (!p.getBoolean("stageSurvived", true)) {
+                // BOS watchdog: the previous start never reached survived() (10 s alive).
+                // A native/GPU crash in the lens leaves no Java stack for CrashLog, so
+                // step down here instead of crash-looping on every launch.
+                int s = p.getInt("stage2", FULL);
+                if (s < OFF) p.edit().putInt("stage2", s + 1).commit();
             }
+            p.edit().putBoolean("stageSurvived", false).commit();
         } catch (Throwable ignored) {
         }
         return current(c);
     }
 
-    /** Kept for the callers; nothing to do. */
+    /** The app stayed alive 10 s with the glass bar: this stage is safe. */
     static void survived(Context c) {
+        try {
+            prefs(c).edit().putBoolean("stageSurvived", true).apply();
+        } catch (Throwable ignored) {
+        }
     }
 
     /** The glass bar's own code crashed Facebook: the next start uses a more careful stage. */
