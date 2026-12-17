@@ -210,8 +210,7 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
         buildGlass();
         fold();
         installed = true;
-        // the dump shows the screen as the glass bar left it
-        decor.postDelayed(() -> safe(this::dump), 3000);
+        // BOS: no automatic view-hierarchy dump to Download.
     }
 
     /** Makes the app's bar invisible. It keeps its size and place, so the app's layout is untouched. */
@@ -366,19 +365,6 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
         closeColumn();
     }
 
-    private void dump() {
-        try {
-            SharedPreferences sp = act.getSharedPreferences("fbglass", 0);
-            String key = "dumped" + DUMP_REV + "_" + act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName;
-            if (sp.getBoolean(key, false)) return;
-            sp.edit().putBoolean(key, true).apply();
-            ViewDump.write(act, decor, "source=" + src.getClass().getSimpleName() + " tabs=" + src.count()
-                + " anchor=" + src.anchor().getClass().getName() + " hidden=" + hiddenView.getClass().getName()
-                + " nav=" + navBottom() + " navStrip=" + (navStrip != null) + " column=" + (column != null)
-                + " columnMargin=" + columnMargin + " columnPadding=" + columnPadding + " columnHeight=" + columnHeight + " pagePadding=" + pagePadding);
-        } catch (Throwable ignored) {
-        }
-    }
 
     // ------------------------------------------------------------------ icons
 

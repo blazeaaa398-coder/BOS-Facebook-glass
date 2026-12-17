@@ -11,6 +11,8 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x1877F2,
         targets = listOf(
+            // BOS: current Hushfacebook target.
+            AppTarget(version = "590.1.0.55.111"),
             // The version Hushfacebook recommends: the one to patch with both bundles.
             AppTarget(version = "589.0.0.103.55", description = "Build 707827137"),
             // The version Hushfacebook 0.26.0 targeted; the patch was made for it.
