@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/compare/v1.0.1...v1.0.2) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* fail-open glass launch (entry latch, shader fallback, watchdog survives reinstall) ([cb24cc4](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/cb24cc408bf38dc57c0576baf6d7c446969c9080))
+
 ## [1.0.1](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/compare/v1.0.0...v1.0.1) (2026-12-17)
 
 ### 🐛 Bug Fixes
