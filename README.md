@@ -26,11 +26,11 @@ In HushMessenger's settings turn on `Floating tab bar` (so the chats run under t
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.3.0](https://github.com/Prophet1218/Facebook-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Facebook**](PATCHES.md#facebook-comfacebookkatana) | 1 | `589.0.0.103.55`, `588.0.0.42.55` | [`com.facebook.katana`](https://play.google.com/store/apps/details?id=com.facebook.katana) |
+| 1 | [**Facebook**](PATCHES.md#facebook-comfacebookkatana) | 1 | `590.1.0.55.111`, `589.0.0.103.55`, `588.0.0.42.55` | [`com.facebook.katana`](https://play.google.com/store/apps/details?id=com.facebook.katana) |
 | 2 | [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 1 | `590.0.0.61.199`, `588.1.0.66.98` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
 <!-- PATCHES_END -->
 

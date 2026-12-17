@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0** (`main`) · **2 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0** (`main`) · **2 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
 ## Facebook (com.facebook.katana)
 
-**Supported versions:** `589.0.0.103.55` `588.0.0.42.55`
+**Supported versions:** `590.1.0.55.111` `589.0.0.103.55` `588.0.0.42.55`
 
 | Patch | Details |
 |---|---|

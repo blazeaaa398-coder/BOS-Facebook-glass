@@ -1,3 +1,21 @@
+## 1.0.0 (2026-12-17)
+
+### ✨ New Features
+
+* BOS Facebook liquid glass, no Download dumps, FB 590 target ([810b9e6](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/810b9e602558126ade591ec6ced09c8ba11ff3e0))
+* liquid glass tab bar for Facebook ([481a8c4](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/481a8c473075aef414c855b25d247dbf8a9ef14f))
+* liquid glass tab bar for Messenger ([86455e4](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/86455e4a17d2f6fdb8deb56f7cb6ee14fb6da05b))
+* Messenger's page runs under a clear navigation bar ([dfc7ee9](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/dfc7ee9e4398e22406a087b4c89c4ce72d862ed1))
+* support Facebook 589.0.0.103.55 and Messenger 590.0.0.61.199 ([8cad6c4](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/8cad6c40305e0fd5299fece2b63fea141346581d))
+
+### 🐛 Bug Fixes
+
+* chats run under the glass bar on Messenger's plain tab bar ([faabcb9](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/faabcb99cc1350d86d58fa7f51fc0f065d87f4f1))
+* clean Messenger tab icons over a see-through or rounded floating bar ([badf7ac](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/badf7acc61df0d558a7b5b03f49ae993f02a2edc))
+* open chats keep their own layout above the navigation bar ([e5b91a3](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/e5b91a3bf0849e4b145313705ab6f04193ea6fa3))
+* reach the navigation bar however Messenger keeps its room ([068f59c](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/068f59c4e49980327da99a2e689da49584020310))
+* smooth icon fill when the capsule moves to another tab ([c7ca94a](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/c7ca94a0f1d623ca3a3b07a5bb448117ac943e7a))
+
 ## [1.3.0](https://github.com/Prophet1218/Facebook-patches/compare/v1.2.2...v1.3.0) (2026-12-15)
 
 ### ✨ New Features
