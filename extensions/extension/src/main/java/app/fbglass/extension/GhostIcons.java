@@ -51,6 +51,10 @@ final class GhostIcons extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        try { drawGhosts(canvas); } catch (Throwable ignored) { on = false; }
+    }
+
+    private void drawGhosts(Canvas canvas) {
         if (!on || icons == null || capWin.isEmpty()) return;
         getLocationInWindow(own);
         float cl = capWin.left - own[0] + inset, ct = capWin.top - own[1] + inset;

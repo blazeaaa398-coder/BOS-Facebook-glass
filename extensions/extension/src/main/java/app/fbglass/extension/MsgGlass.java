@@ -6,9 +6,19 @@ import android.app.Activity;
 public final class MsgGlass {
     static final String MAIN_SCREEN = "com.facebook.messenger.neue.MainActivity";
 
+    private static volatile boolean disabled;
+
     private MsgGlass() { }
 
     public static void onCreate(Activity activity) {
-        GlassBar.attach(activity, MAIN_SCREEN, DrawnTabs.MESSENGER);
+        // Fail-open entry boundary: injected at index 0 of the host onCreate, so nothing
+        // here may throw into Facebook/Messenger startup. First failure latches glass off
+        // for this process and the stock tab bar stays.
+        if (disabled) return;
+        try {
+            GlassBar.attach(activity, MAIN_SCREEN, DrawnTabs.MESSENGER);
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
     }
 }

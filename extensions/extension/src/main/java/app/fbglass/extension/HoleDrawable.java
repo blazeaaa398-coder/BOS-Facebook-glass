@@ -34,6 +34,10 @@ public final class HoleDrawable extends Drawable {
 
     @Override
     public void draw(Canvas canvas) {
+        try { drawHole(canvas); } catch (Throwable ignored) { }
+    }
+
+    private void drawHole(Canvas canvas) {
         if (hole) {
             int s = canvas.save();
             canvas.clipOutPath(path);

@@ -17,6 +17,10 @@ final class CrashLog {
     static synchronized void install(Activity a) {
         if (installed) return;
         installed = true;
+        try { installHandler(a); } catch (Throwable ignored) { }
+    }
+
+    private static void installHandler(Activity a) {
         final Context app = a.getApplicationContext();
         final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((th, e) -> {

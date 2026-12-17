@@ -69,12 +69,14 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
             INSTANCES.put(activity, g);
             if (Build.VERSION.SDK_INT >= 29) {
                 activity.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-                    @Override public void onActivityPostResumed(Activity a) { g.startOnce(); }
+                    @Override public void onActivityPostResumed(Activity a) {
+                        try { g.startOnce(); } catch (Throwable ignored) { }
+                    }
                     @Override public void onActivityPreDestroyed(Activity a) {
                         // the map's value holds the screen: without this no closed screen is ever freed
                         try { a.unregisterActivityLifecycleCallbacks(this); } catch (Throwable ignored) { }
-                        INSTANCES.remove(a);
-                        g.destroy();
+                        try { INSTANCES.remove(a); } catch (Throwable ignored) { }
+                        try { g.destroy(); } catch (Throwable ignored) { }
                     }
                     @Override public void onActivityCreated(Activity a, Bundle b) { }
                     @Override public void onActivityStarted(Activity a) { }
@@ -86,7 +88,7 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
                 });
             }
         } catch (Throwable t) {
-            Log.e(TAG, "start failed", t);
+            try { Log.e(TAG, "start failed", t); } catch (Throwable ignored) { }
         }
     }
 
@@ -149,9 +151,12 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
         try {
             r.run();
         } catch (Throwable t) {
-            Log.e(TAG, "glass bar failed, restoring Facebook's own bar", t);
-            CrashLog.write(act, t);
-            restore();
+            // Latch off first: no glass callback may run again in this process, and
+            // restoring the stock bar must not itself throw into the host.
+            failed = true;
+            try { Log.e(TAG, "glass bar failed, restoring Facebook's own bar", t); } catch (Throwable ignored) { }
+            try { CrashLog.write(act, t); } catch (Throwable ignored) { }
+            try { restore(); } catch (Throwable ignored) { }
         }
     }
 
@@ -174,10 +179,14 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public boolean onPreDraw() {
-        safe(() -> {
-            if (!installed) tryInstall();
-            else frame();
-        });
+        try {
+            safe(() -> {
+                if (!installed) tryInstall();
+                else frame();
+            });
+        } catch (Throwable ignored) {
+            failed = true;
+        }
         return true;
     }
 
@@ -601,6 +610,10 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
                 lens = null;
                 lensOn = false;
             }
+            if (lens != null && !lens.isAvailable()) {
+                lens = null;
+                lensOn = false;
+            }
         }
         dock = new FrameLayout(act);
         dock.setClipChildren(false);
@@ -831,6 +844,7 @@ public final class GlassBar implements ViewTreeObserver.OnPreDrawListener {
     private void updateLens() {
         LensEffect l = lens;
         if (l == null || dock == null) return;
+        if (!l.isAvailable()) { lens = null; return; }
         boolean on = dock.getVisibility() == View.VISIBLE && dock.getAlpha() > 0.02f;
         if (on && pressP > 0.01f && capsule.getWidth() > 0) {
             float st = Math.max(0f, Math.min(1f, pressP * 1.4f));

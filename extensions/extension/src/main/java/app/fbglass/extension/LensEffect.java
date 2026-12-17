@@ -15,7 +15,10 @@ public final class LensEffect {
 
     private final View target;
     private final android.graphics.RenderNode node;
+    /** Null when AGSL/RuntimeShader creation failed: this effect is then inert. */
     private final RuntimeShader shader;
+    /** Process-wide latch: one shader failure disables refraction for the process. */
+    private static volatile boolean shaderFailed;
     private final float[][] rects = new float[SLOTS][4];
     private final float[][] params = new float[SLOTS][4];
     private final float[] rim = new float[4];
@@ -34,14 +37,35 @@ public final class LensEffect {
     public LensEffect(View target) {
         this.target = target;
         this.node = null;
-        this.shader = new RuntimeShader(SRC);
+        this.shader = createShader();
     }
 
     /** The same glass on a RenderNode (a backdrop recorded by [BackdropGlass]). */
     public LensEffect(android.graphics.RenderNode node) {
         this.target = null;
         this.node = node;
-        this.shader = new RuntimeShader(SRC);
+        this.shader = createShader();
+    }
+
+    /**
+     * Fail-open: constructors must never throw into the host app. AGSL compilation
+     * can fail with linkage/native errors on unsupported builds/devices; any
+     * Throwable latches refraction off for this process and the caller falls back
+     * to the non-refraction glass (or the stock bar).
+     */
+    private static RuntimeShader createShader() {
+        if (shaderFailed) return null;
+        try {
+            return new RuntimeShader(SRC);
+        } catch (Throwable ignored) {
+            shaderFailed = true;
+            return null;
+        }
+    }
+
+    /** Whether refraction is usable; false means fall back to no-lens glass. */
+    public boolean isAvailable() {
+        return shader != null && !shaderFailed;
     }
 
     public void setParams(float refractionHeightPx, float refractionAmountPx, float dispersion) {
@@ -109,40 +133,56 @@ public final class LensEffect {
     }
 
     public void apply() {
+        if (!isAvailable()) return;
         if (!dirty && attached) return;
-        dirty = false;
-        attached = true;
-        for (int i = 0; i < SLOTS; i++) {
-            shader.setFloatUniform("g" + i, rects[i]);
-            shader.setFloatUniform("p" + i, params[i]);
+        try {
+            for (int i = 0; i < SLOTS; i++) {
+                shader.setFloatUniform("g" + i, rects[i]);
+                shader.setFloatUniform("p" + i, params[i]);
+            }
+            shader.setFloatUniform("refrHeight", refrHeight);
+            shader.setFloatUniform("refrAmount", refrAmount);
+            shader.setFloatUniform("dispersion", dispersion);
+            shader.setFloatUniform("topH", topH);
+            shader.setFloatUniform("topExt", topExt);
+            shader.setFloatUniform("topBlur", topBlur);
+            shader.setFloatUniform("topMode", topMode);
+            shader.setFloatUniform("topTint", topTint);
+            shader.setFloatUniform("contentTop", 0f);
+            shader.setFloatUniform("padColor", new float[4]);
+            shader.setFloatUniform("rimColor", rim);
+            shader.setFloatUniform("rimWidth", rimWidth);
+            shader.setFloatUniform("convex", 0f);
+            shader.setFloatUniform("convexRefr", 0f);
+            shader.setFloatUniform("lens0", lens0);
+            shader.setFloatUniform("dispScale", dispScale);
+            shader.setFloatUniform("refrScale", refrScale);
+            RenderEffect e = RenderEffect.createRuntimeShaderEffect(shader, "content");
+            if (target != null) target.setRenderEffect(e);
+            else if (node != null) node.setRenderEffect(e);
+            dirty = false;
+            attached = true;
+        } catch (Throwable ignored) {
+            // Latch refraction off for the process; never throw into draw/pre-draw.
+            shaderFailed = true;
+            dirty = false;
+            attached = false;
+            try {
+                if (target != null) target.setRenderEffect(null);
+                else if (node != null) node.setRenderEffect(null);
+            } catch (Throwable ignoredAgain) {
+            }
         }
-        shader.setFloatUniform("refrHeight", refrHeight);
-        shader.setFloatUniform("refrAmount", refrAmount);
-        shader.setFloatUniform("dispersion", dispersion);
-        shader.setFloatUniform("topH", topH);
-        shader.setFloatUniform("topExt", topExt);
-        shader.setFloatUniform("topBlur", topBlur);
-        shader.setFloatUniform("topMode", topMode);
-        shader.setFloatUniform("topTint", topTint);
-        shader.setFloatUniform("contentTop", 0f);
-        shader.setFloatUniform("padColor", new float[4]);
-        shader.setFloatUniform("rimColor", rim);
-        shader.setFloatUniform("rimWidth", rimWidth);
-        shader.setFloatUniform("convex", 0f);
-        shader.setFloatUniform("convexRefr", 0f);
-        shader.setFloatUniform("lens0", lens0);
-        shader.setFloatUniform("dispScale", dispScale);
-        shader.setFloatUniform("refrScale", refrScale);
-        RenderEffect e = RenderEffect.createRuntimeShaderEffect(shader, "content");
-        if (target != null) target.setRenderEffect(e);
-        else node.setRenderEffect(e);
     }
 
     public void clear() {
         if (attached) {
             attached = false;
-            if (target != null) target.setRenderEffect(null);
-            else node.setRenderEffect(null);
+            try {
+                if (target != null) target.setRenderEffect(null);
+                else if (node != null) node.setRenderEffect(null);
+            } catch (Throwable ignored) {
+            }
         }
     }
 

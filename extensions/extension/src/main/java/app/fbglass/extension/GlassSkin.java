@@ -90,6 +90,10 @@ public final class GlassSkin extends Drawable {
 
     @Override
     public void draw(Canvas canvas) {
+        try { drawGlass(canvas); } catch (Throwable ignored) { }
+    }
+
+    private void drawGlass(Canvas canvas) {
         Rect b = getBounds();
         if (b.isEmpty()) return;
         float maxR = Math.min(b.width(), b.height()) / 2f;
