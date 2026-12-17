@@ -1,11 +1,11 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "patches": [
     {
       "name": "Liquid glass tab bar",
       "description": "Replaces the bottom tab bar with the floating liquid glass bar of the Lucent and Iris apps (refraction, colour-adapting edge light, spring capsule, magnifying drop on press). Use it together with Hushfacebook, with its Rounded tab bar and Glass tab bar turned off.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -53,7 +53,7 @@
     {
       "name": "Liquid glass tab bar",
       "description": "Replaces the bottom tab bar with the floating liquid glass bar of the Lucent and Iris apps (refraction, colour-adapting edge light, spring capsule, magnifying drop on press). Use it together with HushMessenger, with its Floating tab bar turned on.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

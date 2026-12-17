@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/compare/v1.0.0...v1.0.1) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* glass opt-in and crash watchdog so Facebook cannot crash-loop ([708028e](https://github.com/blazeaaa398-coder/BOS-Facebook-glass/commit/708028eb6a0152ef95b37eca61e8f090170089a1))
+
 ## 1.0.0 (2026-12-17)
 
 ### ✨ New Features
